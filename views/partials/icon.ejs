@@ -1,0 +1,45 @@
+<%
+/*
+  Reusable icon partial.
+  Usage: include('partials/icon', { name: 'home', cssClass: 'icon' })
+  Defensive: unknown icon names fall back to a neutral dot instead of
+  breaking the page, so a typo in `name` never crashes a render.
+*/
+const iconClass = typeof cssClass !== 'undefined' ? cssClass : 'icon';
+const paths = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>',
+  building: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1"/>',
+  hammer: '<path d="m14.5 6 3.5 3.5-8 8-3.5-3.5z"/><path d="m17 4 3 3-1.5 1.5L15.5 5.5z"/><path d="m3 21 5-5"/>',
+  'drafting-compass': '<circle cx="12" cy="5" r="1.5"/><path d="m10.5 7-6 14h3l3-7 3 7h3l-6-14"/>',
+  'clipboard-check': '<rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="m9.5 13 2 2 3.5-4"/>',
+  road: '<path d="M9 3 5 21"/><path d="m15 3 4 18"/><path d="M12 3v3M12 10v3M12 17v3"/>',
+  'shield-check': '<path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  coins: '<circle cx="8" cy="9" r="5"/><path d="M13.5 6A5 5 0 1 1 13 16"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.3a3.2 3.2 0 0 1 0 6.2"/><path d="M18 14.6c2 .5 3.5 2.3 3.5 5.4"/>',
+  leaf: '<path d="M4 14c0-6 5-10.5 16-10.5C19.5 14 15 19 9 19c-2 0-3.5-.5-5-2Z"/><path d="M4 20c2-3 4.5-5.5 8-8"/>',
+  headset: '<path d="M4 13.5v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19.5v.5a3 3 0 0 1-3 3h-3"/>',
+  phone: '<path d="M6.5 3h3l1.5 4.5-2.3 1.6a13 13 0 0 0 6.2 6.2l1.6-2.3L21 14.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 6.5 8 6.5 8-6.5"/>',
+  'map-pin': '<path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/>',
+  whatsapp:
+    '<path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3Z"/><path d="M8.3 8.6c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.4.2.5.7 1.7.7 1.8.1.1.1.3 0 .4-.1.2-.2.3-.3.5-.1.1-.3.3-.4.4-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.5 1.5.3.1.5.1.6-.1.2-.2.6-.7.8-1 .2-.2.3-.2.6-.1.2.1 1.6.8 1.9 1 .3.1.5.2.5.3.1.4.1.9-.1 1.3-.3.5-1.2 1-2 1-.7 0-2.6-.3-4.7-2.2-2.5-2.2-3-3.9-3.1-4.3-.1-.4-.6-1.3-.6-2.1s.4-1.2.6-1.4Z"/>',
+  'arrow-right': '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
+  'arrow-up-right': '<path d="M6 18 18 6"/><path d="M9 6h9v9"/>',
+  star: '<path d="m12 3 2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 16.9 6.4 20l1.4-6.2-4.8-4.3 6.4-.6Z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="m5 5 14 14M19 5 5 19"/>',
+  check: '<path d="m5 12 5 5L20 6"/>',
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  quote: '<path d="M7 8c-2 1-3 3-3 5.5S6 18 8.5 18 13 16 13 13c0-2.5-1.7-4-4-4Zm10 0c-2 1-3 3-3 5.5s2 4.5 4.5 4.5S23 16 23 13c0-2.5-1.7-4-4-4Z"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/>',
+  facebook: '<path d="M14 21v-7h2.5l.5-3H14V9c0-.9.3-1.5 1.7-1.5H17V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H8.5v3H11v7Z"/>',
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor"/>',
+  linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="8" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><path d="M8 11.5V17M12 17v-3.3c0-1.5 1-2.4 2.2-2.4 1.2 0 1.8.9 1.8 2.4V17"/>',
+  twitter: '<path d="M20 5.8c-.6.3-1.3.5-2 .6.7-.4 1.3-1.2 1.5-2-.7.4-1.5.7-2.3.9A3.6 3.6 0 0 0 11 8.5c0 .3 0 .6.1.8-3-.1-5.6-1.6-7.3-3.7-.3.5-.5 1.2-.5 1.8 0 1.2.6 2.3 1.6 2.9-.6 0-1.1-.2-1.6-.4v.1c0 1.7 1.2 3.2 2.8 3.5-.3.1-.6.1-.9.1-.2 0-.5 0-.7-.1.5 1.4 1.8 2.5 3.4 2.5A7.3 7.3 0 0 1 3 17.9a10.3 10.3 0 0 0 5.6 1.6c6.7 0 10.4-5.6 10.4-10.4v-.5c.7-.5 1.3-1.2 1.8-1.9Z"/>',
+  award: '<circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-1.8 7 5.3-2.5 5.3 2.5-1.8-7"/>',
+  layers: '<path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
+};
+const d = paths[typeof name !== 'undefined' ? name : ''] || '<circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>';
+%>
+<svg class="<%= iconClass %>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%- d %></svg>

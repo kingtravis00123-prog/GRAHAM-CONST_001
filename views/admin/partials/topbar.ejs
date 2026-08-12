@@ -1,0 +1,17 @@
+<%
+  const title = typeof pageTitle !== 'undefined' ? pageTitle : 'Dashboard';
+  const subtitle = typeof pageSubtitle !== 'undefined' ? pageSubtitle : '';
+%>
+<header class="admin-topbar">
+  <button class="admin-topbar__menu-toggle" type="button" aria-label="Toggle sidebar" data-sidebar-toggle>
+    <%- include('../../partials/icon', { name: 'menu', cssClass: 'icon' }) %>
+  </button>
+  <div>
+    <h1 class="admin-topbar__title"><%= title %></h1>
+    <% if (subtitle) { %><p class="admin-topbar__subtitle"><%= subtitle %></p><% } %>
+  </div>
+  <div class="admin-topbar__spacer"></div>
+  <span class="admin-topbar__live" title="Dashboard reflects new leads live from the database">
+    <span class="admin-topbar__live-dot"></span> Live
+  </span>
+</header>

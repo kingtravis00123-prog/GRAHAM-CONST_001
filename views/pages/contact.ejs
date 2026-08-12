@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Get In Touch</p>
+        <h1>Let's Talk About Your Project</h1>
+        <p class="text-lead">
+          Fill out the form and our team will respond within 24 hours with a
+          transparent quote, or reach us directly by phone or WhatsApp.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- ===== Form ===== -->
+        <div class="reveal">
+          <div class="contact-form">
+            <% if (typeof success !== 'undefined' && success) { %>
+              <div class="form-alert form-alert--success" role="status">
+                <%- include('../partials/icon', { name: 'check', cssClass: 'icon icon--sm' }) %>
+                <span>Thank you! Your request has been received — we'll be in touch within 24 hours.</span>
+              </div>
+            <% } %>
+
+            <%
+              // Defensive against express-validator's error-object shape
+              // varying by version (.path in v7+, .param in v6 and
+              // earlier) — even though the controller normalizes this
+              // already, checking both here too means a future change
+              // upstream can't silently break field-error display again.
+              const errPath = (e) => e.path ?? e.param;
+              const formLevelError = typeof errors !== 'undefined' ? errors.find(e => errPath(e) === 'form') : null;
+              const fieldErrors = typeof errors !== 'undefined' ? errors.filter(e => errPath(e) !== 'form') : [];
+            %>
+
+            <% if (formLevelError) { %>
+              <div class="form-alert form-alert--error" role="alert">
+                <%- include('../partials/icon', { name: 'close', cssClass: 'icon icon--sm' }) %>
+                <span><%= formLevelError.msg %></span>
+              </div>
+            <% } else if (fieldErrors.length) { %>
+              <div class="form-alert form-alert--error" role="alert">
+                <%- include('../partials/icon', { name: 'close', cssClass: 'icon icon--sm' }) %>
+                <span>Please fix the highlighted fields below and try again.</span>
+              </div>
+            <% } %>
+
+            <%
+              // Defensive helper: returns the express-validator error
+              // message for a given field name, or null if there isn't one.
+              const fieldError = (field) => {
+                if (typeof errors === 'undefined') return null;
+                const found = errors.find(e => errPath(e) === field);
+                return found ? found.msg : null;
+              };
+              const fd = typeof formData !== 'undefined' ? formData : {};
+            %>
+
+            <form action="/contact" method="POST" data-contact-form novalidate>
+              <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" />
+              <% const trap = typeof spamTrap !== 'undefined' ? spamTrap : { formRenderedAt: Date.now(), honeypotFieldName: 'company_site' }; %>
+              <input type="hidden" name="formRenderedAt" value="<%= trap.formRenderedAt %>" />
+              <!-- Honeypot: invisible to real visitors, most bots fill every field they find.
+                   Field name is deliberately plausible-looking, not literally "honeypot". -->
+              <div class="visually-hidden-field" aria-hidden="true">
+                <label for="<%= trap.honeypotFieldName %>">Company Website (leave blank)</label>
+                <input type="text" id="<%= trap.honeypotFieldName %>" name="<%= trap.honeypotFieldName %>" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">Full Name</label>
+                  <input type="text" id="fullName" name="fullName" value="<%= fd.fullName || '' %>" required autocomplete="name" />
+                  <% if (fieldError('fullName')) { %><span class="form-error"><%= fieldError('fullName') %></span><% } %>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" value="<%= fd.phone || '' %>" required autocomplete="tel" />
+                  <% if (fieldError('phone')) { %><span class="form-error"><%= fieldError('phone') %></span><% } %>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" value="<%= fd.email || '' %>" required autocomplete="email" />
+                <% if (fieldError('email')) { %><span class="form-error"><%= fieldError('email') %></span><% } %>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="projectType">Project Type</label>
+                  <select id="projectType" name="projectType" required>
+                    <option value="" disabled <%= !fd.projectType ? 'selected' : '' %>>Select a project type</option>
+                    <option value="residential-construction" <%= fd.projectType === 'residential-construction' ? 'selected' : '' %>>Residential Construction</option>
+                    <option value="commercial-construction" <%= fd.projectType === 'commercial-construction' ? 'selected' : '' %>>Commercial Construction</option>
+                    <option value="renovation-remodeling" <%= fd.projectType === 'renovation-remodeling' ? 'selected' : '' %>>Renovation &amp; Remodeling</option>
+                    <option value="architectural-design" <%= fd.projectType === 'architectural-design' ? 'selected' : '' %>>Architectural Design</option>
+                    <option value="project-management" <%= fd.projectType === 'project-management' ? 'selected' : '' %>>Project Management</option>
+                    <option value="other" <%= fd.projectType === 'other' ? 'selected' : '' %>>Other</option>
+                  </select>
+                  <% if (fieldError('projectType')) { %><span class="form-error"><%= fieldError('projectType') %></span><% } %>
+                </div>
+                <div class="form-group">
+                  <label for="budgetRange">Estimated Budget</label>
+                  <select id="budgetRange" name="budgetRange" required>
+                    <option value="" disabled <%= !fd.budgetRange ? 'selected' : '' %>>Select a budget range</option>
+                    <option value="under-10m" <%= fd.budgetRange === 'under-10m' ? 'selected' : '' %>>Under ₦10,000,000</option>
+                    <option value="10m-50m" <%= fd.budgetRange === '10m-50m' ? 'selected' : '' %>>₦10,000,000 – ₦50,000,000</option>
+                    <option value="50m-200m" <%= fd.budgetRange === '50m-200m' ? 'selected' : '' %>>₦50,000,000 – ₦200,000,000</option>
+                    <option value="200m-plus" <%= fd.budgetRange === '200m-plus' ? 'selected' : '' %>>₦200,000,000+</option>
+                    <option value="not-sure" <%= fd.budgetRange === 'not-sure' ? 'selected' : '' %>>Not Sure Yet</option>
+                  </select>
+                  <% if (fieldError('budgetRange')) { %><span class="form-error"><%= fieldError('budgetRange') %></span><% } %>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Tell Us About Your Project</label>
+                <textarea id="message" name="message" required placeholder="Location, size, timeline, and anything else that helps us scope your project accurately."><%= fd.message || '' %></textarea>
+                <% if (fieldError('message')) { %><span class="form-error"><%= fieldError('message') %></span><% } %>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--block">Send Quote Request</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ===== Contact info + Map ===== -->
+        <div class="reveal">
+          <div class="contact-info-card">
+            <div class="contact-info-row">
+              <%- include('../partials/icon', { name: 'phone', cssClass: 'icon' }) %>
+              <div>
+                <h4>Call Us</h4>
+                <p><a href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>"><%= company.phoneDisplay %></a></p>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <%- include('../partials/icon', { name: 'whatsapp', cssClass: 'icon' }) %>
+              <div>
+                <h4>WhatsApp</h4>
+                <p><a href="https://wa.me/<%= company.whatsappNumber %>" target="_blank" rel="noopener noreferrer">Chat with our team</a></p>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <%- include('../partials/icon', { name: 'mail', cssClass: 'icon' }) %>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:<%= company.email %>"><%= company.email %></a></p>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <%- include('../partials/icon', { name: 'map-pin', cssClass: 'icon' }) %>
+              <div>
+                <h4>Office</h4>
+                <p><%= company.address %></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              src="<%= company.mapsEmbedSrc %>"
+              title="Graham Construction office location map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

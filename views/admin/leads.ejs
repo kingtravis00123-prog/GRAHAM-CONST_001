@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/admin-head') %>
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <%- include('partials/sidebar', { currentAdminPath: '/admin/leads' }) %>
+
+  <div class="admin-main">
+    <%- include('partials/topbar', { pageTitle: 'All Leads', pageSubtitle: `${total} quote request${total === 1 ? '' : 's'} total` }) %>
+
+    <div class="admin-content">
+      <%
+        const noticeMessages = {
+          'updated': 'Lead status updated.',
+          'not-found': 'That lead could not be found.',
+          'invalid-id': 'Invalid lead reference.',
+          'load-error': 'Could not load that lead.',
+          'invalid-update': 'Invalid status update.',
+          'update-failed': 'Could not update that lead — please try again.',
+        };
+      %>
+      <% if (typeof notice !== 'undefined' && notice && noticeMessages[notice]) { %>
+        <div class="form-alert <%= notice === 'updated' ? 'form-alert--success' : 'form-alert--error' %>" role="status">
+          <%= noticeMessages[notice] %>
+        </div>
+      <% } %>
+      <% if (typeof loadError !== 'undefined' && loadError) { %>
+        <div class="form-alert form-alert--error" role="alert"><%= loadError %></div>
+      <% } %>
+
+      <div class="admin-panel">
+        <div class="admin-filter-bar">
+          <div class="admin-filter-tabs">
+            <a href="/admin/leads" class="admin-filter-tab <%= !activeStatus ? 'is-active' : '' %>">All</a>
+            <a href="/admin/leads?status=new" class="admin-filter-tab <%= activeStatus === 'new' ? 'is-active' : '' %>">New</a>
+            <a href="/admin/leads?status=contacted" class="admin-filter-tab <%= activeStatus === 'contacted' ? 'is-active' : '' %>">Contacted</a>
+            <a href="/admin/leads?status=quoted" class="admin-filter-tab <%= activeStatus === 'quoted' ? 'is-active' : '' %>">Quoted</a>
+            <a href="/admin/leads?status=closed" class="admin-filter-tab <%= activeStatus === 'closed' ? 'is-active' : '' %>">Closed</a>
+          </div>
+          <form action="/admin/leads" method="GET" class="admin-search-form">
+            <% if (activeStatus) { %><input type="hidden" name="status" value="<%= activeStatus %>" /><% } %>
+            <input type="search" name="q" value="<%= search %>" placeholder="Search name, email, or phone…" aria-label="Search leads" />
+            <button type="submit" class="btn btn--outline">Search</button>
+          </form>
+        </div>
+
+        <% if (leads.length === 0) { %>
+          <div class="admin-empty">
+            <%- include('../partials/icon', { name: 'clipboard-check', cssClass: 'icon icon--lg' }) %>
+            <p>No leads match this view yet.</p>
+          </div>
+        <% } else { %>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Project Type</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Received</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% leads.forEach(lead => { %>
+                  <tr>
+                    <td class="admin-table__name"><%= lead.full_name %></td>
+                    <td>
+                      <div class="admin-table__sub"><%= lead.email %></div>
+                      <div class="admin-table__sub"><%= lead.phone %></div>
+                    </td>
+                    <td><%= lead.project_type.replace(/-/g, ' ') %></td>
+                    <td><%= lead.budget_range.replace(/-/g, ' ') %></td>
+                    <td><span class="status-badge status-badge--<%= lead.status %>"><%= lead.status %></span></td>
+                    <td><%= new Date(lead.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %></td>
+                    <td><a href="/admin/leads/<%= lead.id %>" class="admin-table__view">View</a></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+
+          <% if (totalPages > 1) { %>
+            <nav class="admin-pagination" aria-label="Leads pagination">
+              <% const qs = (p) => `?page=${p}${activeStatus ? `&status=${activeStatus}` : ''}${search ? `&q=${encodeURIComponent(search)}` : ''}`; %>
+              <a href="<%= qs(Math.max(1, page - 1)) %>" class="admin-pagination__btn <%= page === 1 ? 'is-disabled' : '' %>">Previous</a>
+              <span class="admin-pagination__status">Page <%= page %> of <%= totalPages %></span>
+              <a href="<%= qs(Math.min(totalPages, page + 1)) %>" class="admin-pagination__btn <%= page === totalPages ? 'is-disabled' : '' %>">Next</a>
+            </nav>
+          <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

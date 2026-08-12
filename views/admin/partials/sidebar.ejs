@@ -1,0 +1,55 @@
+<%
+  const path = typeof currentAdminPath !== 'undefined' ? currentAdminPath : '';
+  const isActive = (href) => path === href ? 'is-active' : '';
+%>
+<aside class="admin-sidebar" data-admin-sidebar>
+  <div class="admin-sidebar__brand">
+    <img src="/images/logo.png" alt="<%= company.name %> logo" width="90" height="68" />
+  </div>
+
+  <nav class="admin-sidebar__nav" aria-label="Admin navigation">
+    <a href="/admin" class="admin-sidebar__link <%= isActive('/admin') %>">
+      <%- include('../../partials/icon', { name: 'layers', cssClass: 'icon icon--sm' }) %>
+      <span>Dashboard</span>
+    </a>
+    <a href="/admin/leads" class="admin-sidebar__link <%= isActive('/admin/leads') %>">
+      <%- include('../../partials/icon', { name: 'clipboard-check', cssClass: 'icon icon--sm' }) %>
+      <span>All Leads</span>
+      <span class="admin-badge" data-lead-badge hidden>0</span>
+    </a>
+    <a href="/admin/leads?status=new" class="admin-sidebar__link admin-sidebar__link--sub">
+      <span class="admin-dot admin-dot--new"></span> New
+    </a>
+    <a href="/admin/leads?status=contacted" class="admin-sidebar__link admin-sidebar__link--sub">
+      <span class="admin-dot admin-dot--contacted"></span> Contacted
+    </a>
+    <a href="/admin/leads?status=quoted" class="admin-sidebar__link admin-sidebar__link--sub">
+      <span class="admin-dot admin-dot--quoted"></span> Quoted
+    </a>
+    <a href="/admin/leads?status=closed" class="admin-sidebar__link admin-sidebar__link--sub">
+      <span class="admin-dot admin-dot--closed"></span> Closed
+    </a>
+    <a href="/admin/team" class="admin-sidebar__link <%= isActive('/admin/team') %>" style="margin-top: 10px;">
+      <%- include('../../partials/icon', { name: 'users', cssClass: 'icon icon--sm' }) %>
+      <span>Team</span>
+    </a>
+  </nav>
+
+  <div class="admin-sidebar__footer">
+    <a href="/" class="admin-sidebar__link" target="_blank" rel="noopener noreferrer">
+      <%- include('../../partials/icon', { name: 'arrow-up-right', cssClass: 'icon icon--sm' }) %>
+      <span>View Live Site</span>
+    </a>
+    <div class="admin-sidebar__account">
+      <div class="admin-sidebar__account-name"><%= admin.name %></div>
+      <div class="admin-sidebar__account-email"><%= admin.email %></div>
+    </div>
+    <form action="/admin/logout" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button type="submit" class="btn btn--outline btn--block">
+        <%- include('../../partials/icon', { name: 'close', cssClass: 'icon icon--sm' }) %>
+        Log Out
+      </button>
+    </form>
+  </div>
+</aside>

@@ -1,0 +1,71 @@
+<%
+// Split nav links either side of the centered logo, the same way
+// the brand reference navbar is structured.
+const half = Math.ceil(navLinks.length / 2);
+const leftLinks = navLinks.slice(0, half);
+const rightLinks = navLinks.slice(half);
+%>
+<header class="site-header" data-site-header>
+  <div class="site-header__bar container">
+    <!-- Phone (desktop only) -->
+    <a class="site-header__phone" href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>">
+      <span class="site-header__phone-dot" aria-hidden="true"></span>
+      <%- include('icon', { name: 'phone', cssClass: 'icon icon--sm' }) %>
+      <span><%= company.phoneDisplay %></span>
+    </a>
+
+    <!-- Left nav (desktop only) -->
+    <nav class="site-header__nav site-header__nav--left" aria-label="Primary">
+      <% leftLinks.forEach(link => { %>
+        <a href="<%= link.href %>" class="site-header__link <%= currentPath === link.href ? 'is-active' : '' %>"><%= link.label %></a>
+      <% }) %>
+    </nav>
+
+    <!-- Mobile-only controls -->
+    <button class="site-header__menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      <%- include('icon', { name: 'menu', cssClass: 'icon' }) %>
+    </button>
+
+    <!-- Centered brand mark -->
+    <a href="/" class="site-header__brand" aria-label="<%= company.name %> — Home">
+      <img src="/images/logo.png" alt="<%= company.name %> logo" width="150" height="112" class="site-header__logo" />
+    </a>
+
+    <!-- Right nav (desktop only) -->
+    <nav class="site-header__nav site-header__nav--right" aria-label="Secondary">
+      <% rightLinks.forEach(link => { %>
+        <a href="<%= link.href %>" class="site-header__link <%= currentPath === link.href ? 'is-active' : '' %>"><%= link.label %></a>
+      <% }) %>
+    </nav>
+
+    <a href="/contact" class="btn btn--primary site-header__cta">
+      Get a Quote <%- include('icon', { name: 'arrow-right', cssClass: 'icon icon--sm' }) %>
+    </a>
+
+    <a class="site-header__phone-icon" href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>" aria-label="Call <%= company.name %>">
+      <%- include('icon', { name: 'phone', cssClass: 'icon' }) %>
+    </a>
+  </div>
+
+  <!-- Mobile slide-down menu -->
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="mobile-menu__top container">
+      <button class="site-header__menu-toggle" type="button" aria-label="Close menu" data-menu-close>
+        <%- include('icon', { name: 'menu', cssClass: 'icon' }) %>
+      </button>
+      <img src="/images/logo.png" alt="<%= company.name %> logo" width="120" height="90" class="mobile-menu__logo" />
+      <a class="site-header__phone-icon" href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>" aria-label="Call <%= company.name %>">
+        <%- include('icon', { name: 'phone', cssClass: 'icon' }) %>
+      </a>
+    </div>
+    <nav class="mobile-menu__nav container" aria-label="Mobile primary">
+      <% navLinks.forEach(link => { %>
+        <a href="<%= link.href %>" class="mobile-menu__link <%= currentPath === link.href ? 'is-active' : '' %>">
+          <span><%= link.label %></span>
+          <%- include('icon', { name: 'chevron-down', cssClass: 'icon icon--sm mobile-menu__chevron' }) %>
+        </a>
+      <% }) %>
+      <a href="/contact" class="btn btn--primary mobile-menu__cta">Get a Quote</a>
+    </nav>
+  </div>
+</header>

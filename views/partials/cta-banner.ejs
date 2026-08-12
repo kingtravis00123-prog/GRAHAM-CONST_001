@@ -1,0 +1,31 @@
+<%
+// Defensive defaults — this partial never breaks if a page
+// forgets to pass one of these locals.
+// IMPORTANT: these internal variable names are deliberately
+// DIFFERENT from the incoming local names (ctaTitle, ctaText, etc.)
+// Declaring `const ctaTitle = ... ctaTitle ...` in the same scope
+// would shadow the incoming value and throw (temporal dead zone),
+// so we read the incoming locals first, then assign display names.
+const heading = typeof ctaTitle !== 'undefined' ? ctaTitle : 'Ready To Start Building?';
+const bodyText = typeof ctaText !== 'undefined'
+  ? ctaText
+  : 'Get a free, no-obligation site consultation and itemized quote within 48 hours.';
+const buttonLabel = typeof ctaButtonLabel !== 'undefined' ? ctaButtonLabel : 'Request A Free Quote';
+const buttonHref = typeof ctaButtonHref !== 'undefined' ? ctaButtonHref : '/contact';
+%>
+<section class="cta-banner reveal" aria-labelledby="cta-banner-heading">
+  <div class="container cta-banner__inner">
+    <div class="cta-banner__text">
+      <p class="eyebrow eyebrow--light">Let's Build Together</p>
+      <h2 id="cta-banner-heading"><%= heading %></h2>
+      <p><%= bodyText %></p>
+    </div>
+    <div class="cta-banner__actions">
+      <a href="<%= buttonHref %>" class="btn btn--primary btn--lg"><%= buttonLabel %></a>
+      <a href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>" class="btn btn--ghost-light btn--lg">
+        <%- include('icon', { name: 'phone', cssClass: 'icon icon--sm' }) %>
+        Call Us Now
+      </a>
+    </div>
+  </div>
+</section>

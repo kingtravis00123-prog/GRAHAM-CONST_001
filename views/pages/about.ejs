@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid--2 reveal" style="align-items:center; gap: 56px;">
+        <div>
+          <p class="eyebrow">Our Story</p>
+          <h1>Fourteen Years Of Building With Integrity</h1>
+          <p class="text-lead">
+            Graham Construction was founded in <%= company.foundedYear %> on a simple
+            premise: clients deserve a contractor who tells the truth about cost,
+            timeline, and quality — even when the truth is inconvenient. That
+            premise is still how we run every project today.
+          </p>
+          <p>
+            What started as a small residential-focused crew has grown into a
+            full-service construction company handling residential estates,
+            commercial developments, and civil infrastructure — without ever
+            outsourcing the parts of the job that matter most.
+          </p>
+        </div>
+        <div class="service-detail__media" style="aspect-ratio:4/3;">
+          <img src="https://images.unsplash.com/photo-1590274853856-f22b6b5be9c9?auto=format&fit=crop&w=900&q=80" alt="Graham Construction site team reviewing blueprints on site" loading="lazy" width="900" height="675" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats-bar" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-bar__grid">
+        <% stats.forEach(stat => { %>
+          <div class="stat">
+            <div class="stat__value" data-count-to="<%= stat.value %>" data-count-suffix="<%= stat.suffix %>">0<%= stat.suffix %></div>
+            <div class="stat__label"><%= stat.label %></div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/arc-divider') %>
+
+  <!-- ===== Values ===== -->
+  <section class="section" aria-labelledby="values-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Stand For</p>
+        <h2 id="values-heading">Our Values, In Practice</h2>
+      </div>
+      <div class="grid grid--3 reveal-stagger">
+        <div class="why-card">
+          <span class="why-card__icon"><%- include('../partials/icon', { name: 'target', cssClass: 'icon' }) %></span>
+          <h3>Precision</h3>
+          <p>Every measurement, quote, and schedule is treated as a commitment — not an estimate we hope to hit.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card__icon"><%- include('../partials/icon', { name: 'layers', cssClass: 'icon' }) %></span>
+          <h3>Craftsmanship</h3>
+          <p>We use durable materials and proven methods, because a building's real cost is measured over decades, not months.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-card__icon"><%- include('../partials/icon', { name: 'headset', cssClass: 'icon' }) %></span>
+          <h3>Communication</h3>
+          <p>You will never have to wonder about your project's status — weekly updates are built into how we work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Team ===== -->
+  <section class="section section--alt" aria-labelledby="about-team-heading">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Leadership</p>
+        <h2 id="about-team-heading">The Team Behind Graham Construction</h2>
+      </div>
+      <div class="grid grid--4 reveal-stagger">
+        <% teamMembers.forEach(member => { %>
+          <div class="team-card">
+            <div class="team-card__media">
+              <img src="<%= member.image %>" alt="<%= member.name %>, <%= member.role %> at Graham Construction" loading="lazy" width="300" height="340" />
+            </div>
+            <h3 class="team-card__name"><%= member.name %></h3>
+            <p class="team-card__role"><%= member.role %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials (short) ===== -->
+  <section class="section" aria-labelledby="about-testimonials-heading">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">In Their Words</p>
+        <h2 id="about-testimonials-heading">Clients On Working With Us</h2>
+      </div>
+      <div class="grid grid--2 reveal-stagger">
+        <% testimonials.forEach(t => { %>
+          <article class="testimonial-card">
+            <div class="testimonial-card__stars">
+              <% for (let i = 0; i < t.rating; i++) { %><%- include('../partials/icon', { name: 'star', cssClass: 'icon icon--sm' }) %><% } %>
+            </div>
+            <blockquote>&ldquo;<%= t.quote %>&rdquo;</blockquote>
+            <div class="testimonial-card__author">
+              <img src="<%= t.image %>" alt="<%= t.name %>" loading="lazy" width="44" height="44" />
+              <div>
+                <div class="testimonial-card__author-name"><%= t.name %></div>
+                <div class="testimonial-card__author-role"><%= t.role %></div>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner') %>
+
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

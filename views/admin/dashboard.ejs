@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/admin-head') %>
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <%- include('partials/sidebar', { currentAdminPath: '/admin' }) %>
+
+  <div class="admin-main">
+    <%- include('partials/topbar', { pageTitle: 'Dashboard', pageSubtitle: `Welcome back, ${admin.name.split(' ')[0]}.` }) %>
+
+    <div class="admin-content">
+      <% if (typeof loadError !== 'undefined' && loadError) { %>
+        <div class="form-alert form-alert--error" role="alert"><%= loadError %></div>
+      <% } %>
+
+      <div class="admin-stat-grid">
+        <div class="admin-stat-card">
+          <span class="admin-stat-card__label">Total Leads</span>
+          <span class="admin-stat-card__value"><%= stats.total %></span>
+        </div>
+        <div class="admin-stat-card admin-stat-card--accent">
+          <span class="admin-stat-card__label">New</span>
+          <span class="admin-stat-card__value"><%= stats.new_count %></span>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-card__label">Contacted</span>
+          <span class="admin-stat-card__value"><%= stats.contacted_count %></span>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-card__label">Quoted</span>
+          <span class="admin-stat-card__value"><%= stats.quoted_count %></span>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-card__label">Closed</span>
+          <span class="admin-stat-card__value"><%= stats.closed_count %></span>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-card__label">Today</span>
+          <span class="admin-stat-card__value"><%= stats.today_count %></span>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel__head">
+          <h2>Recent Leads</h2>
+          <a href="/admin/leads" class="admin-panel__link">View All <%- include('../partials/icon', { name: 'arrow-right', cssClass: 'icon icon--sm' }) %></a>
+        </div>
+
+        <% if (recentLeads.length === 0) { %>
+          <div class="admin-empty">
+            <%- include('../partials/icon', { name: 'clipboard-check', cssClass: 'icon icon--lg' }) %>
+            <p>No quote requests yet. New submissions from the website will appear here automatically.</p>
+          </div>
+        <% } else { %>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Project Type</th>
+                  <th>Budget</th>
+                  <th>Status</th>
+                  <th>Received</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentLeads.forEach(lead => { %>
+                  <tr>
+                    <td>
+                      <div class="admin-table__name"><%= lead.full_name %></div>
+                      <div class="admin-table__sub"><%= lead.email %></div>
+                    </td>
+                    <td><%= lead.project_type.replace(/-/g, ' ') %></td>
+                    <td><%= lead.budget_range.replace(/-/g, ' ') %></td>
+                    <td><span class="status-badge status-badge--<%= lead.status %>"><%= lead.status %></span></td>
+                    <td><%= new Date(lead.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %></td>
+                    <td><a href="/admin/leads/<%= lead.id %>" class="admin-table__view">View</a></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

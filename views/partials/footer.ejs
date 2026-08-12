@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col site-footer__col--brand">
+      <img src="/images/logo.png" alt="<%= company.name %> logo" width="140" height="105" class="site-footer__logo" />
+      <p class="site-footer__tagline"><%= company.tagline %>.</p>
+      <div class="site-footer__socials">
+        <a href="<%= company.social.instagram %>" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><%- include('icon', { name: 'instagram', cssClass: 'icon icon--sm' }) %></a>
+        <a href="<%= company.social.facebook %>" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><%- include('icon', { name: 'facebook', cssClass: 'icon icon--sm' }) %></a>
+        <a href="<%= company.social.linkedin %>" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><%- include('icon', { name: 'linkedin', cssClass: 'icon icon--sm' }) %></a>
+        <a href="<%= company.social.twitter %>" aria-label="Twitter / X" target="_blank" rel="noopener noreferrer"><%- include('icon', { name: 'twitter', cssClass: 'icon icon--sm' }) %></a>
+      </div>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Footer navigation">
+      <h3 class="site-footer__heading">Company</h3>
+      <ul class="site-footer__list">
+        <% navLinks.forEach(link => { %>
+          <li><a href="<%= link.href %>"><%= link.label %></a></li>
+        <% }) %>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Get In Touch</h3>
+      <ul class="site-footer__list site-footer__list--contact">
+        <li>
+          <%- include('icon', { name: 'phone', cssClass: 'icon icon--sm' }) %>
+          <a href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>"><%= company.phoneDisplay %></a>
+        </li>
+        <li>
+          <%- include('icon', { name: 'mail', cssClass: 'icon icon--sm' }) %>
+          <a href="mailto:<%= company.email %>"><%= company.email %></a>
+        </li>
+        <li>
+          <%- include('icon', { name: 'map-pin', cssClass: 'icon icon--sm' }) %>
+          <span><%= company.address %></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Request A Quote</h3>
+      <p class="site-footer__note">Tell us about your project and we'll respond within 24 hours with a transparent quote.</p>
+      <a href="/contact" class="btn btn--outline">Start Your Project</a>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p>&copy; <%= currentYear %> <%= company.name %>. All rights reserved.</p>
+      <p class="site-footer__credit">Site by NATHANIX DIGITALS</p>
+    </div>
+  </div>
+</footer>
+
+<%- include('whatsapp-button') %>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Our Services</p>
+        <h1>Everything Your Project Needs, In-House</h1>
+        <p class="text-lead">
+          We design, engineer, and build — meaning every service below is delivered
+          by our own team, not outsourced to disconnected subcontractors.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <% services.forEach((service, i) => { %>
+        <div class="service-detail reveal <%= i % 2 === 1 ? 'service-detail--reverse' : '' %>" id="<%= service.slug %>">
+          <div class="service-detail__media">
+            <img src="<%= service.image %>" alt="<%= service.title %> by Graham Construction" loading="lazy" width="700" height="525" />
+          </div>
+          <div>
+            <span class="service-card__icon"><%- include('../partials/icon', { name: service.icon, cssClass: 'icon' }) %></span>
+            <h2><%= service.title %></h2>
+            <p class="text-lead"><%= service.description %></p>
+            <ul class="feature-list">
+              <% service.features.forEach(f => { %>
+                <li><%- include('../partials/icon', { name: 'check', cssClass: 'icon icon--sm' }) %> <span><%= f %></span></li>
+              <% }) %>
+            </ul>
+            <a href="/contact" class="btn btn--primary" style="margin-top:24px;">Get A Quote For This Service</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <%- include('../partials/arc-divider') %>
+
+  <!-- ===== Process ===== -->
+  <section class="section section--alt" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How We Work</p>
+        <h2 id="process-heading">A Clear Process, From Brief To Handover</h2>
+      </div>
+      <div class="process-list reveal-stagger">
+        <% process.forEach(p => { %>
+          <div class="process-step">
+            <h3><%= p.title %></h3>
+            <p><%= p.text %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner', {
+    ctaTitle: 'Not Sure Which Service You Need?',
+    ctaText: 'Tell us about your project and we\'ll recommend the right service, timeline, and budget.',
+  }) %>
+
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
