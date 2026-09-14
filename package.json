@@ -1,0 +1,40 @@
+{
+  "name": "graham-construction",
+  "version": "3.0.0",
+  "description": "Production-ready website + admin dashboard for Graham Construction — Express, EJS, and Supabase.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.mjs",
+    "reset-password": "node scripts/reset-admin-password.mjs",
+    "check-content": "node scripts/check-placeholder-content.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "construction",
+    "express",
+    "ejs",
+    "supabase",
+    "admin-dashboard"
+  ],
+  "author": "NATHANIX DIGITALS",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "resend": "^4.0.0"
+  }
+}

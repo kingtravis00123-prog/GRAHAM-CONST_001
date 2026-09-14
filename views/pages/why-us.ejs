@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Choose Graham Construction</p>
+        <h1>Trusted By Homeowners And Developers Across Rivers State</h1>
+        <p class="text-lead">
+          We built our reputation the slow way — one on-time handover at a time.
+          Here's what that looks like in practice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="grid grid--3 reveal-stagger">
+        <% whyUs.forEach(item => { %>
+          <div class="why-card">
+            <span class="why-card__icon"><%- include('../partials/icon', { name: item.icon, cssClass: 'icon' }) %></span>
+            <h3><%= item.title %></h3>
+            <p><%= item.text %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats-bar" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-bar__grid">
+        <% stats.forEach(stat => { %>
+          <div class="stat">
+            <div class="stat__value" data-count-to="<%= stat.value %>" data-count-suffix="<%= stat.suffix %>">0<%= stat.suffix %></div>
+            <div class="stat__label"><%= stat.label %></div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/arc-divider') %>
+
+  <!-- ===== Team ===== -->
+  <section class="section" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">The People Behind The Projects</p>
+        <h2 id="team-heading">Meet Our Core Team</h2>
+      </div>
+      <div class="grid grid--4 reveal-stagger">
+        <% teamMembers.forEach(member => { %>
+          <div class="team-card">
+            <div class="team-card__media">
+              <img src="<%= member.image %>" alt="<%= member.name %>, <%= member.role %> at Graham Construction" loading="lazy" width="300" height="340" />
+            </div>
+            <h3 class="team-card__name"><%= member.name %></h3>
+            <p class="team-card__role"><%= member.role %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner') %>
+
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

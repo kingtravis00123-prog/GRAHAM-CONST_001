@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head section-head--center reveal" style="margin-inline:auto;">
+        <p class="eyebrow">Pricing</p>
+        <h1>Transparent Plans, No Hidden Costs</h1>
+        <p class="text-lead" style="margin-inline:auto;">
+          Every quote is itemized before construction begins. These starting
+          prices give you a realistic budget range — your exact quote depends
+          on site conditions, materials, and design complexity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="grid grid--3 reveal-stagger">
+        <% pricingPlans.forEach(plan => { %>
+          <div class="pricing-card <%= plan.highlighted ? 'pricing-card--highlighted' : '' %>">
+            <% if (plan.highlighted) { %><span class="pricing-card__badge">Most Popular</span><% } %>
+            <h3 class="pricing-card__name"><%= plan.name %></h3>
+            <p class="pricing-card__desc"><%= plan.description %></p>
+            <div class="pricing-card__price"><%= plan.price %></div>
+            <span class="pricing-card__unit"><%= plan.unit %></span>
+            <ul class="pricing-card__features">
+              <% plan.features.forEach(f => { %>
+                <li><%- include('../partials/icon', { name: 'check', cssClass: 'icon icon--sm' }) %> <span><%= f %></span></li>
+              <% }) %>
+            </ul>
+            <a href="/contact" class="btn <%= plan.highlighted ? 'btn--primary' : 'btn--outline' %> btn--block"><%= plan.cta %></a>
+          </div>
+        <% }) %>
+      </div>
+      <p style="text-align:center; margin-top:32px; font-size:0.9rem; color:var(--gray-500);">
+        Prices shown are starting estimates in Nigerian Naira (₦) for the Port Harcourt area and are subject to a free site assessment.
+      </p>
+    </div>
+  </section>
+
+  <%- include('../partials/arc-divider') %>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section section--alt" aria-labelledby="faq-heading">
+    <div class="container" style="max-width: 820px;">
+      <div class="section-head section-head--center reveal" style="margin-inline:auto;">
+        <p class="eyebrow">Common Questions</p>
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="reveal">
+        <% faqs.forEach((faq, i) => { %>
+          <div class="faq-item" data-faq-item data-open="false">
+            <button class="faq-item__question" aria-expanded="false">
+              <span><%= faq.q %></span>
+              <%- include('../partials/icon', { name: 'chevron-down', cssClass: 'icon icon--sm' }) %>
+            </button>
+            <div class="faq-item__answer">
+              <p><%= faq.a %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner', {
+    ctaTitle: 'Get Your Exact Quote Today',
+    ctaText: 'Site assessments are free and take about 30 minutes. No pressure, no obligation.',
+  }) %>
+
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero__blueprint" aria-hidden="true"></div>
+    <%- include('../partials/skyline-svg') %>
+    <div class="container hero__content">
+      <p class="eyebrow">Licensed General Contractor · Rivers State</p>
+      <h1>Building <em>Structures</em><br />That Outlast Time</h1>
+      <p class="text-lead">
+        Graham Construction plans, designs, and builds residential and commercial
+        projects across Rivers State — with transparent pricing, a dedicated
+        project manager, and a track record of finishing on schedule.
+      </p>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--primary btn--lg">
+          Request A Free Quote <%- include('../partials/icon', { name: 'arrow-right', cssClass: 'icon icon--sm' }) %>
+        </a>
+        <a href="/services" class="btn btn--outline btn--lg">Explore Our Services</a>
+      </div>
+      <div class="hero__trustbar">
+        <div class="hero__trust-item"><%- include('../partials/icon', { name: 'shield-check', cssClass: 'icon icon--sm' }) %> Licensed &amp; Insured</div>
+        <div class="hero__trust-item"><%- include('../partials/icon', { name: 'award', cssClass: 'icon icon--sm' }) %> 320+ Projects Delivered</div>
+        <div class="hero__trust-item"><%- include('../partials/icon', { name: 'clock', cssClass: 'icon icon--sm' }) %> 14 Years In Business</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats-bar" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-bar__grid">
+        <% stats.forEach(stat => { %>
+          <div class="stat">
+            <div class="stat__value" data-count-to="<%= stat.value %>" data-count-suffix="<%= stat.suffix %>">0<%= stat.suffix %></div>
+            <div class="stat__label"><%= stat.label %></div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section class="section" id="services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Do</p>
+        <h2 id="services-heading">Full-Service Construction, Under One Roof</h2>
+        <p class="text-lead">From the first site survey to the final handover, our in-house team handles design, engineering, and construction — so you deal with one contractor, not ten.</p>
+      </div>
+      <div class="grid grid--3 reveal-stagger">
+        <% services.forEach(service => { %>
+          <article class="service-card">
+            <div class="service-card__media">
+              <img src="<%= service.image %>" alt="<%= service.title %> project by Graham Construction" loading="lazy" width="600" height="375" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__icon"><%- include('../partials/icon', { name: service.icon, cssClass: 'icon' }) %></span>
+              <h3><%= service.title %></h3>
+              <p><%= service.short %></p>
+              <a href="/services#<%= service.slug %>" class="service-card__link">
+                Learn More <%- include('../partials/icon', { name: 'arrow-up-right', cssClass: 'icon icon--sm' }) %>
+              </a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/arc-divider') %>
+
+  <!-- ===== Why Us (teaser) ===== -->
+  <section class="section section--alt" aria-labelledby="whyus-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Clients Choose Us</p>
+        <h2 id="whyus-heading">Built On Trust, Backed By Results</h2>
+      </div>
+      <div class="grid grid--3 reveal-stagger">
+        <% whyUs.forEach(item => { %>
+          <div class="why-card">
+            <span class="why-card__icon"><%- include('../partials/icon', { name: item.icon, cssClass: 'icon' }) %></span>
+            <h3><%= item.title %></h3>
+            <p><%= item.text %></p>
+          </div>
+        <% }) %>
+      </div>
+      <div style="margin-top:40px; text-align:center;">
+        <a href="/why-us" class="btn btn--outline">See All Reasons To Choose Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Featured Projects ===== -->
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Recent Work</p>
+        <h2 id="projects-heading">Projects We're Proud Of</h2>
+      </div>
+      <div class="grid grid--4 reveal-stagger">
+        <% projects.forEach(project => { %>
+          <div class="project-card">
+            <img src="<%= project.image %>" alt="<%= project.title %> — <%= project.category %>" loading="lazy" width="400" height="500" />
+            <div class="project-card__overlay">
+              <span class="project-card__category"><%= project.category %></span>
+              <h3 class="project-card__title"><%= project.title %></h3>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials ===== -->
+  <section class="section section--alt" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Client Testimonials</p>
+        <h2 id="testimonials-heading">What Our Clients Say</h2>
+      </div>
+      <div class="testimonial-track reveal" data-testimonial-track>
+        <% testimonials.forEach(t => { %>
+          <article class="testimonial-card">
+            <span class="testimonial-card__quote-icon"><%- include('../partials/icon', { name: 'quote', cssClass: 'icon icon--lg' }) %></span>
+            <div class="testimonial-card__stars">
+              <% for (let i = 0; i < t.rating; i++) { %><%- include('../partials/icon', { name: 'star', cssClass: 'icon icon--sm' }) %><% } %>
+            </div>
+            <blockquote>&ldquo;<%= t.quote %>&rdquo;</blockquote>
+            <div class="testimonial-card__author">
+              <img src="<%= t.image %>" alt="<%= t.name %>" loading="lazy" width="44" height="44" />
+              <div>
+                <div class="testimonial-card__author-name"><%= t.name %></div>
+                <div class="testimonial-card__author-role"><%= t.role %></div>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+      <div class="testimonial-controls">
+        <button type="button" data-testimonial-prev aria-label="Previous testimonial"><%- include('../partials/icon', { name: 'chevron-down', cssClass: 'icon icon--sm icon--prev' }) %></button>
+        <button type="button" data-testimonial-next aria-label="Next testimonial"><%- include('../partials/icon', { name: 'chevron-down', cssClass: 'icon icon--sm icon--next' }) %></button>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner') %>
+
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

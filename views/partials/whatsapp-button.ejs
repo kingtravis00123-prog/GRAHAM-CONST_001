@@ -1,0 +1,13 @@
+<%
+  const waMessage = encodeURIComponent(`Hello ${company.name}, I'd like to request a free quote for my project.`);
+%>
+<a
+  class="whatsapp-fab"
+  href="https://wa.me/<%= company.whatsappNumber %>?text=<%= waMessage %>"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+>
+  <%- include('icon', { name: 'whatsapp', cssClass: 'icon' }) %>
+  <span class="whatsapp-fab__pulse" aria-hidden="true"></span>
+</a>

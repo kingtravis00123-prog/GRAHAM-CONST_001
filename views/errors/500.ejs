@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body>
+<%- include('../partials/navbar') %>
+
+<main id="main-content">
+  <section class="error-page">
+    <div>
+      <div class="error-page__code">500</div>
+      <h1>Something Went Wrong</h1>
+      <p class="text-lead" style="margin-inline:auto;">
+        Our server hit an unexpected error. This has been logged — please try again in a moment,
+        or reach out directly if it keeps happening.
+      </p>
+      <div class="hero__actions" style="justify-content:center;">
+        <a href="/" class="btn btn--primary btn--lg">Back To Homepage</a>
+        <a href="tel:<%= company.phoneDisplay.replace(/\s/g, '') %>" class="btn btn--outline btn--lg">Call Us Instead</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

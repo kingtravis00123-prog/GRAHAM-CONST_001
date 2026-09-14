@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/admin-head') %>
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <%- include('partials/sidebar', { currentAdminPath: '/admin/team' }) %>
+
+  <div class="admin-main">
+    <%- include('partials/topbar', { pageTitle: 'Team', pageSubtitle: `${admins.length} admin${admins.length === 1 ? '' : 's'} with dashboard access` }) %>
+
+    <div class="admin-content">
+      <%
+        const noticeMessages = {
+          'invited': { text: 'Invite sent — they\'ll receive an email to set their password.', type: 'success' },
+          'removed': { text: 'Admin removed.', type: 'success' },
+          'forbidden': { text: 'Only owners can manage the team.', type: 'error' },
+          'already-exists': { text: 'An admin with that email already exists.', type: 'error' },
+          'invalid-invite': { text: 'Please fill in all fields correctly.', type: 'error' },
+          'invite-failed': { text: 'Could not send the invite — please try again.', type: 'error' },
+          'cannot-remove-self': { text: 'You can\'t remove your own account.', type: 'error' },
+          'last-admin': { text: 'Can\'t remove the last remaining admin.', type: 'error' },
+          'remove-failed': { text: 'Could not remove that admin — please try again.', type: 'error' },
+          'invalid-id': { text: 'Invalid admin reference.', type: 'error' },
+        };
+        const activeNotice = typeof notice !== 'undefined' && notice ? noticeMessages[notice] : null;
+      %>
+      <% if (activeNotice) { %>
+        <div class="form-alert form-alert--<%= activeNotice.type %>" role="status"><%= activeNotice.text %></div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="form-alert form-alert--error" role="alert"><%= error %></div>
+      <% } %>
+
+      <% if (admin.role === 'owner') { %>
+        <div class="admin-panel">
+          <div class="admin-panel__head"><h2>Invite an Admin</h2></div>
+          <form action="/admin/team" method="POST" class="admin-invite-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" name="role">
+                  <option value="admin">Admin</option>
+                  <option value="owner">Owner</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary">Send Invite</button>
+          </form>
+          <p class="admin-invite-note">
+            They'll receive an email with a link to set their own password — no password is ever created or sent by you.
+            <strong>Owners</strong> can invite/remove admins; <strong>Admins</strong> can only manage leads.
+          </p>
+        </div>
+      <% } %>
+
+      <div class="admin-panel">
+        <div class="admin-panel__head"><h2>All Admins</h2></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Last Login</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% admins.forEach(a => { %>
+                <tr>
+                  <td class="admin-table__name"><%= a.full_name %></td>
+                  <td class="admin-table__sub"><%= a.email %></td>
+                  <td><span class="status-badge status-badge--<%= a.role === 'owner' ? 'quoted' : 'contacted' %>"><%= a.role %></span></td>
+                  <td class="admin-table__sub"><%= a.last_login_at ? new Date(a.last_login_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Never' %></td>
+                  <td>
+                    <% if (admin.role === 'owner' && a.id !== admin.id) { %>
+                      <form action="/admin/team/<%= a.id %>/remove" method="POST" onsubmit="return confirm('Remove ' + <%- JSON.stringify(a.full_name) %> + ' from the dashboard?');">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                        <button type="submit" class="admin-table__view" style="background:none;border:none;cursor:pointer;color:var(--red-light);">Remove</button>
+                      </form>
+                    <% } else if (a.id === admin.id) { %>
+                      <span class="admin-table__sub">(you)</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/admin-head') %>
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <%- include('partials/sidebar', { currentAdminPath: '/admin/leads' }) %>
+
+  <div class="admin-main">
+    <%- include('partials/topbar', { pageTitle: lead.full_name, pageSubtitle: `Lead #${lead.id} · Received ${new Date(lead.created_at).toLocaleString('en-GB')}` }) %>
+
+    <div class="admin-content">
+      <%
+        const noticeMessages = {
+          'updated': 'Status updated successfully.',
+          'update-failed': 'Could not update status — please try again.',
+        };
+      %>
+      <% if (typeof notice !== 'undefined' && notice && noticeMessages[notice]) { %>
+        <div class="form-alert <%= notice === 'updated' ? 'form-alert--success' : 'form-alert--error' %>" role="status">
+          <%= noticeMessages[notice] %>
+        </div>
+      <% } %>
+
+      <a href="/admin/leads" class="admin-back-link">&larr; Back to all leads</a>
+
+      <div class="admin-detail-layout">
+        <div class="admin-panel">
+          <div class="admin-panel__head">
+            <h2>Project Details</h2>
+            <span class="status-badge status-badge--<%= lead.status %>"><%= lead.status %></span>
+          </div>
+
+          <dl class="admin-detail-grid">
+            <div>
+              <dt>Project Type</dt>
+              <dd><%= lead.project_type.replace(/-/g, ' ') %></dd>
+            </div>
+            <div>
+              <dt>Budget Range</dt>
+              <dd><%= lead.budget_range.replace(/-/g, ' ') %></dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd><%= lead.source.replace(/-/g, ' ') %></dd>
+            </div>
+            <div>
+              <dt>Last Updated</dt>
+              <dd><%= new Date(lead.updated_at).toLocaleString('en-GB') %></dd>
+            </div>
+          </dl>
+
+          <h3 class="admin-detail-message-heading">Message</h3>
+          <p class="admin-detail-message"><%= lead.message %></p>
+        </div>
+
+        <div>
+          <div class="admin-panel">
+            <div class="admin-panel__head"><h2>Contact</h2></div>
+            <ul class="admin-contact-list">
+              <li>
+                <%- include('../partials/icon', { name: 'phone', cssClass: 'icon icon--sm' }) %>
+                <a href="tel:<%= lead.phone.replace(/\s/g, '') %>"><%= lead.phone %></a>
+              </li>
+              <li>
+                <%- include('../partials/icon', { name: 'mail', cssClass: 'icon icon--sm' }) %>
+                <a href="mailto:<%= lead.email %>"><%= lead.email %></a>
+              </li>
+              <li>
+                <%- include('../partials/icon', { name: 'whatsapp', cssClass: 'icon icon--sm' }) %>
+                <a href="https://wa.me/<%= lead.phone.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel__head"><h2>Update Status</h2></div>
+            <form action="/admin/leads/<%= lead.id %>/status" method="POST" class="admin-status-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <div class="form-group">
+                <label for="status">Lead Status</label>
+                <select id="status" name="status">
+                  <option value="new" <%= lead.status === 'new' ? 'selected' : '' %>>New</option>
+                  <option value="contacted" <%= lead.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
+                  <option value="quoted" <%= lead.status === 'quoted' ? 'selected' : '' %>>Quoted</option>
+                  <option value="closed" <%= lead.status === 'closed' ? 'selected' : '' %>>Closed</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn--primary btn--block">Save Status</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>
